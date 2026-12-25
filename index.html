@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>260 Spam Message Detector - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="56" height="56"><rect x="2" y="2" width="60" height="60" rx="8" fill="#1c1e24"/><rect x="11" y="18" width="42" height="28" rx="3" fill="none" stroke="#e8e4d8" stroke-width="3.5"/><path d="M12 20 L32 35 L52 20" fill="none" stroke="#e8e4d8" stroke-width="3.5" stroke-linejoin="round"/><circle cx="47" cy="15" r="10" fill="#c73e2e"/><path d="M42.5 10.5 L51.5 19.5 M51.5 10.5 L42.5 19.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 260 - AI</p>
+    <h1>Spam Message Detector</h1>
+    <p class="sub">A Naive Bayes classifier trained in your browser on a small labelled message dataset. Paste a message and see the verdict, the probability, and which words pushed the decision.</p>
+  </div>
+</header>
+<main>
+  <section class="notice">
+    <strong>Honest label:</strong> this is a local, classical machine-learning demo, not a cloud LLM and not a production spam filter. It learns only from the small embedded dataset shown below. The accuracy displayed is measured live on held-out test messages the model never trained on - it is whatever the measurement says, nothing rounded up for show.
+  </section>
+
+  <section class="card">
+    <h2>Model report (measured, held-out test set)</h2>
+    <div class="stats" id="modelStats"></div>
+    <div class="tableWrap">
+      <table class="confusion">
+        <thead><tr><th></th><th>Predicted spam</th><th>Predicted not spam</th></tr></thead>
+        <tbody id="confusionBody"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="splitNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>Check a message</h2>
+    <div class="chips">
+      <button type="button" class="chip" id="btnSampleSpam">Load obvious spam sample</button>
+      <button type="button" class="chip" id="btnSampleHam">Load normal message sample</button>
+    </div>
+    <textarea id="inputText" rows="4" placeholder="Paste a message to check, for example an SMS or email text..."></textarea>
+    <p id="errorMsg" class="error" role="alert"></p>
+    <div class="controls">
+      <button type="button" id="btnClassify" class="primary">Classify message</button>
+      <button type="button" id="btnClear">Clear</button>
+    </div>
+
+    <div id="resultBox" hidden>
+      <div class="verdictRow">
+        <span id="verdictBadge" class="badge">-</span>
+        <div class="probWrap">
+          <div class="probBar"><div id="probFill"></div></div>
+          <p class="muted" id="probText"></p>
+        </div>
+      </div>
+      <h3>Word evidence</h3>
+      <p class="muted">Each known word contributes log P(word | spam) minus log P(word | not spam). Positive pushes toward spam, negative pushes toward not spam. Words the model never saw in training are listed as unseen and contribute nothing.</p>
+      <div class="tableWrap">
+        <table>
+          <thead><tr><th>Word</th><th>Times in message</th><th>Contribution</th><th>Pushes toward</th></tr></thead>
+          <tbody id="evidenceBody"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="unseenMsg"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Teach the model</h2>
+    <p class="muted">Add your own labelled examples. They join the training set only - the held-out test set stays untouched, so the measured accuracy above remains an honest check. Your examples are saved in this browser (localStorage).</p>
+    <textarea id="trainText" rows="3" placeholder="Type an example message..."></textarea>
+    <div class="controls">
+      <label>Label
+        <select id="trainLabel">
+          <option value="spam">Spam</option>
+          <option value="ham">Not spam</option>
+        </select>
+      </label>
+      <button type="button" id="btnAddTrain" class="primary">Add example and retrain</button>
+      <button type="button" id="btnResetCustom">Remove my examples</button>
+    </div>
+    <p id="trainMsg" class="muted"></p>
+    <div id="customList"></div>
+  </section>
+
+  <section class="card">
+    <div class="row between wrap">
+      <h2>Embedded dataset</h2>
+      <label>Show
+        <select id="datasetFilter">
+          <option value="all">All messages</option>
+          <option value="spam">Spam only</option>
+          <option value="ham">Not spam only</option>
+          <option value="train">Training set</option>
+          <option value="test">Held-out test set</option>
+        </select>
+      </label>
+    </div>
+    <p class="muted" id="datasetCount"></p>
+    <div id="datasetList"></div>
+  </section>
+
+  <section class="card">
+    <div class="row between wrap">
+      <h2>Classification history</h2>
+      <button type="button" id="btnClearHistory">Clear history</button>
+    </div>
+    <div id="historyList"><p class="muted">No classifications yet.</p></div>
+  </section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
